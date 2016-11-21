@@ -17,4 +17,4 @@ OSX and Linux installations should be similar, command line inputs will just var
 4. Move to directory containing extracted folder
 5. `cd PyTimer-#.#\PyTimer-#.#` (replace # with version number)
 6. `python setup.py install`
-7. Module can now be used via `from PyTimer import PyTimer`
+7. Module can now be used via `from pytimer import PyTimer`
