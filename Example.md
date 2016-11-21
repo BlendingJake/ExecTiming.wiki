@@ -84,7 +84,8 @@ timer.split("i^3")
 timer.print_averages()
 ```
 ### Output:
-```i:
+```
+i:
 	Average (25 runs): 0.0045 s
 i^3:
 	Average (25 runs): 0.0371 s
