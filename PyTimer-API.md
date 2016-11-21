@@ -8,7 +8,7 @@
 * `display_average(i)` - Prints `average(i)` if value is not `None`
 * `display_averages()` - Prints values from `averages()` if value is not `None`
 * `display_split(i)` - Prints values in split `i` if `i` is valid position
-* `evaluate(block, iterations, *args)` - Block can be either string of code, or function. Runs block iterations number of times executing `log()` each time. If block is function; parameters can be passed to it by passing them into `evaluate()`. Examples of this are in example tab.
+* `evaluate(block, iterations, *args)` - Block can be either string of code, or function. Runs block iterations number of times executing `log()` each time. If block is function; parameters can be passed to it by passing them into `evaluate()`. Examples of this are in evaluate() Examples tab.
 * `log(message="")` - Message is optional, logs time elapsed since start, last `log()`, or last `split()`
 * `overall_time()` - Returns time since `start()`
 * `pause()` - Allows timing to be paused until `resume()`, allowing sections of code to be skipped
