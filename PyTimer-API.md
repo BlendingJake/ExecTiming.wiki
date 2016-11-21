@@ -1,43 +1,19 @@
-`display...` = information will be printed to console
+`display_...` = information will be printed to console
 
-`format...` = information will be returned as formatted string
-<br><br><br>
-`average()` Average together all logged points
-
-`averages()` Average together all logged points within each split, return list of averages
-
-`display()` Print out all logged points
-
-`display_last()` Print out last logged point
-
-`display_point(pos, split=0)` Print out point at specified position within specified split
-
-`display_split(split)` Print out entire split at specified position
-
-`format()` Return formatted string of all logged points
-
-`format_last()` Return formatted string of last point
-
-`format_point(pos, split = 0)` Return formatted string of point at specified position in specified split
-
-`format_split()` Return formatted string of all points in specified split
-
-`get_last()` Return dictionary of last point with keys ["time", "elapsed", "message"]
-
-`get_point(pos, split=0)` Return dictionary of specified point with keys ["time", "elapsed", "message"]
-
-`get_split(split)` Return list of dictionaries of points with split with keys ["time", "elapsed", "message"]
-
-`log(message="")` Set a time point, optional is to give it a message
-
-`number_points()` Returns value of number of logged points
-
-`reset()` Reset timer to default values
-
-`split(message="")` Create a split, meaning all times logged from here out will be separated, optional message allowed
-
-`start()` Start timer
-
-`stop()` Stop timer
-
-`total()` Get total elapsed time form start to last logged point
+<br>
+* `average(i)` - Returns average of split `i`, or `None` if `i` is invalid position
+* `averages()` - Returns list of averages for each split, value `None` if split empty
+* `deviation(i)` - Returns standard deviation of split `i`, or `None` if `i` is invalid position
+* `deviations()` - Returns list of standard deviations for each split, value `None` if split empty
+* `display_average(i)` - Prints `average(i)` if value is not `None`
+* `display_averages()` - Prints values from `averages()` if value is not `None`
+* `display_split(i)` - Prints values in split `i` if `i` is valid position
+* `evaluate(block, iterations, *args)` - Block can be either string of code, or function. Runs block iterations number of times executing `log()` each time. If block is function; parameters can be passed to it by passing them into `evaluate()`. Examples of this are in example tab.
+* `log(message="")` - Message is optional, logs time elapsed since start, last `log()`, or last `split()`
+* `overall_time()` - Returns time since `start()`
+* `pause()` - Allows timing to be paused until `resume()`, allowing sections of code to be skipped
+* `reset()` - Clear all collected data
+* `resume()` - Un-does `pause()`
+* `start()` - Makes timer collected needed time data to be able to tell elapsed time
+* `split(message="")` - Seperated data from now on from data collected previously
+* `times(i)` - Returns list of elapsed times collected of split `i`, or `None` if `i` is invalid position
