@@ -1,8 +1,6 @@
 ## Concatenation
 ### Code:
 ```
-from pytimer import PyTimer
-
 timer = PyTimer()
 timer.start()
 
@@ -31,12 +29,9 @@ Concat W/ Variable:
 Concat W/ List & .join:
 	Average (100 runs): 0.0035 s
 ```
-## Fibonacci Sequence
+## Function Block: Fibonacci Sequence
 ### Code:
 ```
-from pytimer import PyTimer
-
-
 def fib_iter(n):
     v1 = 0
     v2 = 1
@@ -73,4 +68,24 @@ Fibonacci - Iterative:
 	Average (100 runs): 0.025 ms
 Fibonacci - Recursive:
 	Average (1 runs): 4.821 s
+```
+## String Block: Set Builder
+### Code:
+```
+timer = PyTimer()
+timer.start()
+
+timer.evaluate("[i for i in range(100000)]", 25)
+timer.split("i")
+
+timer.evaluate("[i**3 for i in range(100000)]", 25)
+timer.split("i^3")
+
+timer.print_averages()
+```
+### Output:
+```i:
+	Average (25 runs): 0.0045 s
+i^3:
+	Average (25 runs): 0.0371 s
 ```
