@@ -20,7 +20,7 @@ for run in range(100):
     timer.log()
 
 timer.split("Concat W/ List & .join")
-timer.print_averages()
+timer.display_averages()
 ```
 ### Output
 ```
@@ -60,7 +60,7 @@ timer.split("Fibonacci - Iterative")
 timer.evaluate(fib_recur, 1, 35)
 timer.split("Fibonacci - Recursive")
 
-timer.print_averages()
+timer.display_averages()
 ```
 ### Output:
 ```
@@ -81,7 +81,7 @@ timer.split("i")
 timer.evaluate("[i**3 for i in range(100000)]", 25)
 timer.split("i^3")
 
-timer.print_averages()
+timer.display_averages()
 ```
 ### Output:
 ```
