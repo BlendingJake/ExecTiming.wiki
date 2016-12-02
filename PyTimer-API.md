@@ -9,11 +9,11 @@
 * `display_averages()` - Prints values from `averages()` if value is not `None`
 * `display_split(i)` - Prints values in split `i` if `i` is valid position
 * `evaluate(block, iterations, *args)` - Block can be either string of code, or function. Runs block iterations number of times executing `log()` each time. If block is function; parameters can be passed to it by passing them into `evaluate()`. Examples of the two usages of this method can be seen in the Examples tab.
-* `log(message="")` - Message is optional, logs time elapsed since start, last `log()`, or last `split()`
+* `log(message="")` - Message is optional, logs time elapsed since start, last `log()`, last `resume()`, or last `split()`. Depending on which happened most recently.
 * `overall_time()` - Returns time since `start()`
 * `pause()` - Allows timing to be paused until `resume()`, allowing sections of code to be skipped
 * `reset()` - Clear all collected data
 * `resume()` - Un-does `pause()`
-* `start()` - Makes timer collected needed time data to be able to tell elapsed time
+* `start()` - Makes timer collect needed time data to be able to tell elapsed time
 * `split(message="")` - Seperated data from now on from data collected previously
 * `times(i)` - Returns list of elapsed times collected of split `i`, or `None` if `i` is invalid position
