@@ -3,6 +3,7 @@
 <br>
 * `average(i)` - Returns average of split `i`, or `None` if `i` is invalid position
 * `averages()` - Returns list of averages for each split, value `None` if split empty
+* `decorator()` - Used automatically when `@timer.decorator()` is used on a function and then that function is called. Times execution of that function.
 * `deviation(i)` - Returns standard deviation of split `i`, or `None` if `i` is invalid position
 * `deviations()` - Returns list of standard deviations for each split, value `None` if split empty
 * `display_average(i)` - Prints `average(i)` if value is not `None`
@@ -14,6 +15,5 @@
 * `pause()` - Allows timing to be paused until `resume()`, allowing sections of code to be skipped
 * `reset()` - Clear all collected data
 * `resume()` - Un-does `pause()`
-* `start()` - Makes timer collect needed time data to be able to tell elapsed time
 * `split(message="")` - Seperated data from now on from data collected previously
 * `times(i)` - Returns list of elapsed times collected of split `i`, or `None` if `i` is invalid position
