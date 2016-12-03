@@ -87,3 +87,27 @@ i:
 i^3:
 	Average (25 runs): 0.0371 s
 ```
+##Decorator
+###Code:
+```
+timer = PyTimer()
+
+@timer.decorator
+def fib_i():
+    v1 = 0
+    v2 = 1
+    t = 0
+
+    for i in range(1000000):
+        t = v2
+        v2 += v1
+        v1 = t
+
+fib_i()
+timer.display_splits()
+```
+###Output:
+```
+Function -> fib_i:
+	0.1126 s
+```
