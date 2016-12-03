@@ -2,7 +2,6 @@
 ### Code:
 ```
 timer = PyTimer()
-timer.start()
 
 for run in range(100):
     temp = ""
@@ -52,7 +51,6 @@ def fib_recur(n):
         return fib_recur(n-1) + fib_recur(n-2)
 
 timer = PyTimer()
-timer.start()
 
 timer.evaluate(fib_iter, 100, 35)
 timer.split("Fibonacci - Iterative")
@@ -73,7 +71,6 @@ Fibonacci - Recursive:
 ### Code:
 ```
 timer = PyTimer()
-timer.start()
 
 timer.evaluate("[i for i in range(100000)]", 25)
 timer.split("i")
