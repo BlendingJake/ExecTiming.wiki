@@ -3,7 +3,7 @@
 <br>
 * `average(i)` - Returns average of split `i`, or `None` if `i` is invalid position
 * `averages()` - Returns list of averages for each split, value `None` if split empty
-* `decorator()` - Used automatically when `@timer.decorator()` is used on a function and then that function is called. Times execution of that function. Look in Examples tab for some test code.
+* `decorator()` - Used automatically when `@timer.decorator` is used on a function and then that function is called. Times execution of that function. Look in Examples tab for some test code.
 * `deviation(i)` - Returns standard deviation of split `i`, or `None` if `i` is invalid position
 * `deviations()` - Returns list of standard deviations for each split, value `None` if split empty
 * `display_average(i)` - Prints `average(i)` if value is not `None`
