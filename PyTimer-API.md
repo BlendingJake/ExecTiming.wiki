@@ -16,5 +16,5 @@
 * `pause()` - Allows timing to be paused until `resume()`, allowing sections of code to be skipped
 * `reset()` - Clear all collected data
 * `resume()` - Un-does `pause()`
-* `split(message="")` - Seperated data from now on from data collected previously
+* `split(message="")` - Seperate data from what has been collected so far
 * `times(i)` - Returns list of elapsed times collected of split `i`, or `None` if `i` is invalid position
