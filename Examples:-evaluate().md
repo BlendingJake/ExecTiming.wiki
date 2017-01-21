@@ -30,3 +30,13 @@ timer.evaluate(gcd, 10000000, 500000, reps=1, iterations=1)  # pass in values fo
 timer.display_averages()
 timer.display_split(1)
 ```
+### Output
+```
+fib_iter(1000) - Evaluate Function (1 reps):
+    Average (100 runs): 0.0862 ms
+gcd(10000000, 500000) - Evaluate Function (1 reps):
+    Average (1 runs): 0.0514 s
+
+gcd(10000000, 500000) - Evaluate Function (1 reps):
+    0.0514 s
+```
