@@ -1,4 +1,4 @@
-### Code
+### Using `evaluate()` with a function
 ```
 from pytimer import PyTimer
 
