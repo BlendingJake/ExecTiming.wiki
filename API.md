@@ -19,7 +19,7 @@
 * `averages()`: list -> Returns list of averages for every split, if position `i` is empty, then `list[i]` is `None`
 <br><br>
 
-* `decorator(function)`: callable -> For use only as a decorator like `@timer.decorator`, this allows the function to be timed on function call
+* `decorator(function)`: callable -> For use only as a decorator like `@timer.decorator`, this allows the function to be timed when it is called. WARNING: Do not use decorator with recursive function as this will lead to a spiral of calls within the decorator. Instead, use the `evaluate()` method.
 <br><br>
 
 * `deviation(i)`: float -> Returns the standard deviation of split `i` or `None` if `i` is empty split otherwise `False` if `i` is an invalid index 
