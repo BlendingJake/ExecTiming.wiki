@@ -1,3 +1,27 @@
+### Checking function call times
+```
+from pytimer import PyTimer
+from time import clock, time, perf_counter
+
+
+timer = PyTimer()
+
+clock()
+timer.log("clock")
+time()
+timer.log("time")
+perf_counter()
+timer.log("perf_counter")
+
+print(timer)
+```
+```
+Split 0:
+    3.0386 us: clock
+    1.7725 us: time
+    1.2661 us: perf_counter
+```
+### Timing different methods of string creation
 ```
 from pytimer import PyTimer
 
