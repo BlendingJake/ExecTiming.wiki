@@ -1,4 +1,4 @@
-### Using `evaluate()` with a function
+### Using `time()` with a function
 ```
 from pytimer import PyTimer
 
@@ -24,8 +24,8 @@ def gcd(a, b):
 
     return cur_min
 
-timer.evaluate(fib_iter, 1000, reps=1, iterations=100)  # pass in value for n
-timer.evaluate(gcd, 10000000, 500000, reps=1, iterations=1)  # pass in values for a and b
+timer.time(fib_iter, 1000, reps=1, iterations=100)  # pass in value for n
+timer.time(gcd, 10000000, 500000, reps=1, iterations=1)  # pass in values for a and b
 
 timer.display_averages()
 timer.display_split(1)
@@ -47,8 +47,8 @@ from pytimer import PyTimer
 timer = PyTimer(units=PyTimer.milliseconds)
 
 
-timer.evaluate("[i for i in range(100000)]")
-timer.evaluate("[i**3 for i in range(100000)]")
+timer.time("[i for i in range(100000)]")
+timer.time("[i**3 for i in range(100000)]")
 
 timer.display_averages()
 ```
