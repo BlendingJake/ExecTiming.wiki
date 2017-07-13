@@ -31,7 +31,7 @@
     * [`PyTimer.time`()](#PyTimer.time)
     * [`PyTimer.times`()](#PyTimer.times)
     * [`PyTimer.write_output`()](#PyTimer.write_output)
- * ## <a name='pytimer.PyTimer'>PyTimer</a>
+ * ## <a name='pytimer.PyTimer'>class PyTimer</a>
    > PyTimer is a class for easily timing execution of sections of codes. PyTimer supports splitting
     to allow different segments of code to be timed separately.
 
