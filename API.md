@@ -4,11 +4,11 @@
     to allow different segments of code to be timed separately.
 
    * ### Constants
-     * #### microseconds: us
-     * #### milliseconds: ms
-     * #### nanoseconds: ns
-     * #### rounding: 4
-     * #### seconds: s
+     * `microseconds` = us
+     * `milliseconds` = ms
+     * `nanoseconds` = ns
+     * `rounding` = 4
+     * `seconds` = s
    * ### Static Methods
      * #### elapsed(display=True, message="")
        > Allows the elapsed time to be easily checked using repeated calls to this. There must be an initial call
