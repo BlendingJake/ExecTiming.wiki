@@ -36,11 +36,11 @@
     to allow different segments of code to be timed separately.
 
    * ### Constants
-     * `microseconds` = us
-     * `milliseconds` = ms
-     * `nanoseconds` = ns
-     * `rounding` = 4
-     * `seconds` = s
+     * <a name='pytimer.microseconds'>`microseconds`</a> = us
+     * <a name='pytimer.milliseconds'>`milliseconds`</a> = ms
+     * <a name='pytimer.nanoseconds'>`nanoseconds`</a> = ns
+     * <a name='pytimer.rounding'>`rounding`</a> = 4
+     * <a name='pytimer.seconds'>`seconds`</a> = s
    * ### Static Methods
      * #### <a name='PyTimer.elapsed'>elapsed(display=True, message="")</a>]
        > Allows the elapsed time to be easily checked using repeated calls to this. There must be an initial call
