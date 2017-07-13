@@ -77,7 +77,6 @@
 
        * `message` (optional): optional: store message with the log
      * #### overall_time(self)
-       * 
 
 
      * #### pause(self)
@@ -98,11 +97,9 @@
        * `reps` (optional): number of times to run the function before logging the time
        * `iterations` (optional): number of times to calculate the time
      * #### split(self, message="")
-       * 
 
        * `message` (optional): 
      * #### start(self)
-       * 
 
 
      * #### time(self, block, *args, reps=10, iterations=10, split_message="", **kwargs)
