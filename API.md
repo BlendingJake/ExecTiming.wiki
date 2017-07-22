@@ -1,4 +1,5 @@
-# pytimer
+# pytimer.py
+  > 
 ### Table of Contents
   * [`pytimer.PyTimer`](#pytimer.PyTimer)
     * [`PyTimer.microseconds`](#PyTimer.microseconds)
@@ -35,18 +36,18 @@
     > PyTimer is a class for easily timing execution of sections of codes. PyTimer supports splitting
     to allow different segments of code to be timed separately.
     * ### Constants
-      * <a name='PyTimer.microseconds'>`microseconds`</a> = us
-      * <a name='PyTimer.milliseconds'>`milliseconds`</a> = ms
-      * <a name='PyTimer.nanoseconds'>`nanoseconds`</a> = ns
+      * <a name='PyTimer.microseconds'>`microseconds`</a> = "us"
+      * <a name='PyTimer.milliseconds'>`milliseconds`</a> = "ms"
+      * <a name='PyTimer.nanoseconds'>`nanoseconds`</a> = "ns"
       * <a name='PyTimer.rounding'>`rounding`</a> = 4
-      * <a name='PyTimer.seconds'>`seconds`</a> = s
+      * <a name='PyTimer.seconds'>`seconds`</a> = "s"
     * ### Static Methods
       * #### <a name='PyTimer.elapsed'>elapsed(display=True, message="")</a>
         > Allows the elapsed time to be easily checked using repeated calls to this. There must be an initial call
         that gets the start time.
         * `display` (optional): whether to display the elapsed time, or to return it as a value
         * `message` (optional): if display==True, this message will be attached with the output that is displayed
-        * return: the elapsed time if display==False
+        * `return:` the elapsed time if display==False
       * #### <a name='PyTimer.time_it'>time_it(block, *args, reps=1, iterations=10, display=True, message="", **kwargs)</a>
         > A static method that allows timing a function or string of code without creating a PyTimer object
         * `block`: either a callable, or a string
@@ -56,34 +57,34 @@
         * `display` (optional): if True, then display the calculated time, else, return the value
         * `message` (optional): if display==True, then this message will be displayed with the calculated value
         * `kwargs`: any keyword arguments to be passed into block if it is a function
-        * return: If block is not callable or a string, then None is returned. If display==True, then nothing is
+        * `return:` If block is not callable or a string, then None is returned. If display==True, then nothing is
         returned, else if display==False, the calculated time is returned
     * ### Methods
-      * #### <a name='PyTimer.average'>average(self, i)</a>
+      * #### <a name='PyTimer.average'>average(self, i: int)</a>
         > Calculates average for split i
         * `i`: Index of split to determine average for
-        * return: None if empty split, False if invalid index, otherwise average for split
-      * #### <a name='PyTimer.averages'>averages(self)</a>
+        * `return:` None if empty split, False if invalid index, otherwise average for split
+      * #### <a name='PyTimer.averages'>averages(self) -> list</a>
         > Returns list of averages for every split
-        * return: list of averages, if position i is invalid, then list[i] is None
-      * #### <a name='PyTimer.decorator'>decorator(self, func)</a>
+        * `return:` list of averages, if position i is invalid, then list[i] is None
+      * #### <a name='PyTimer.decorator'>decorator(self, func: callable) -> callable</a>
         > Returns a decorator so that functions can be timed with having to use evaluate, but functions can't take any
         parameters
         * `func`: takes a function as a parameter
-        * return: a wrapper function for use as a decorator
-      * #### <a name='PyTimer.deviation'>deviation(self, i)</a>
+        * `return:` a wrapper function for use as a decorator
+      * #### <a name='PyTimer.deviation'>deviation(self, i: int)</a>
         > Calculates standard deviation for split i
         * `i`: split index
-        * return: None if split i is empty, False if invalid index, otherwise returns standard deviation of split i
-      * #### <a name='PyTimer.deviations'>deviations(self)</a>
+        * `return:` None if split i is empty, False if invalid index, otherwise returns standard deviation of split i
+      * #### <a name='PyTimer.deviations'>deviations(self) -> list</a>
         > Calculates standard deviations for every split
-        * return: list of standard deviations for all splits. If split i is empty, than list[i] is None
-      * #### <a name='PyTimer.display_average'>display_average(self, i)</a>
+        * `return:` list of standard deviations for all splits. If split i is empty, than list[i] is None
+      * #### <a name='PyTimer.display_average'>display_average(self, i: int)</a>
         > Display average for split i if valid index and split is not empty, otherwise displays appropriate message
         * `i`: split index
       * #### <a name='PyTimer.display_averages'>display_averages(self)</a>
         > Display averages for all splits unless split i is empty, in which case it is skipped
-      * #### <a name='PyTimer.display_deviation'>display_deviation(self, i)</a>
+      * #### <a name='PyTimer.display_deviation'>display_deviation(self, i: int)</a>
         > Display standard deviation for split i if valid index and split is not empty, otherwise displays appropriate
         message
         * `i`: split index
@@ -91,7 +92,7 @@
         > Display standard deviation for all splits unless split is empty, in which case that split is skipped
       * #### <a name='PyTimer.display_overall_time'>display_overall_time(self)</a>
         > Display time since last start() or reset(). This time includes that time taken to execute PyTimer method calls
-      * #### <a name='PyTimer.display_split'>display_split(self, i)</a>
+      * #### <a name='PyTimer.display_split'>display_split(self, i: int)</a>
         > Display all values in split i if valid index and split is not empty, otherwise displays appropriate message
         * `i`: split index
       * #### <a name='PyTimer.display_splits'>display_splits(self)</a>
@@ -99,9 +100,9 @@
       * #### <a name='PyTimer.log'>log(self, message="")</a>
         > Log elapsed time, log will have no affect if timer is paused
         * `message` (optional): optional: store message with the log
-      * #### <a name='PyTimer.overall_time'>overall_time(self)</a>
+      * #### <a name='PyTimer.overall_time'>overall_time(self) -> float</a>
         > 
-        * return: Elapsed time since start() in seconds, includes time to execute PyTimer method calls
+        * `return:` Elapsed time since start() in seconds, includes time to execute PyTimer method calls
       * #### <a name='PyTimer.pause'>pause(self)</a>
         > Pause the timer, meaning no actions can be performed, allows portions of code to be skipped
       * #### <a name='PyTimer.reset'>reset(self)</a>
@@ -114,7 +115,6 @@
         * `iterations` (optional): number of times to calculate the time
       * #### <a name='PyTimer.split'>split(self, message="")</a>
         > 
-        * `message` (optional): 
       * #### <a name='PyTimer.start'>start(self)</a>
         > 
       * #### <a name='PyTimer.time'>time(self, block, *args, reps=10, iterations=10, split_message="", **kwargs)</a>
@@ -128,11 +128,11 @@
         * `iterations` (optional): number of times to run rep number of times
         * `split_message` (optional): the message that will be recorded with this split
         * `kwargs`: keyword arguments that will be passed into block if it is a function
-      * #### <a name='PyTimer.times'>times(self, i)</a>
+      * #### <a name='PyTimer.times'>times(self, i: int)</a>
         > Return list of elapsed times for split i
         * `i`: index of split
-        * return: returns list of elapsed times for split i if valid index, otherwise returns None
-      * #### <a name='PyTimer.write_output'>write_output(self, folder_path, basename, file_per_run=False)</a>
+        * `return:` returns list of elapsed times for split i if valid index, otherwise returns None
+      * #### <a name='PyTimer.write_output'>write_output(self, folder_path: str, basename: str, file_per_run=False)</a>
         > Write all collected output to a file, assuming that _collect_output was set in constructor. File is either
         written to folder_path + basename if file_per_run is false or folder_path + basename + date_time where
         date_time is formatted "-day-month-year-hours-minutes-seconds". All files are written to .txt format
