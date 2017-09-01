@@ -48,14 +48,16 @@
         * `display` (optional): whether to display the elapsed time, or to return it as a value
         * `message` (optional): if display==True, this message will be attached with the output that is displayed
         * `return:` the elapsed time if display==False
-      * #### <a name='PyTimer.time_it'>time_it(block, *args, reps=1, iterations=10, display=True, message="", **kwargs)</a>
+      * #### <a name='PyTimer.time_it'>time_it(block, *args, reps=1, runs_per_rep=10, display=True, message="", callable_args=False, **kwargs)</a>
         > A static method that allows timing a function or string of code without creating a PyTimer object
         * `block`: either a callable, or a string
         * `args`: any positional arguments to be passed into block if it is a function
-        * `reps` (optional): the number of reps for each iteration
-        * `iterations` (optional): the number of iterations to average together
+        * `reps` (optional): the number of times to average the elapsed time
+        * `runs_per_rep` (optional): the number of runs for every rep. Useful if block is generally called multiple times
         * `display` (optional): if True, then display the calculated time, else, return the value
         * `message` (optional): if display==True, then this message will be displayed with the calculated value
+        * `callable_args` (optional): whether to look through args and kwargs and see if any parameters are callable. If so,
+        replace their value with the value returned from calling them. Only works if block is callable.
         * `kwargs`: any keyword arguments to be passed into block if it is a function
         * `return:` If block is not callable or a string, then None is returned. If display==True, then nothing is
         returned, else if display==False, the calculated time is returned
@@ -109,24 +111,26 @@
         > Clear the timer back to its defaults
       * #### <a name='PyTimer.resume'>resume(self)</a>
         > Resume the timer from being paused, updates the internal clock to the current time
-      * #### <a name='PyTimer.setup_decorator'>setup_decorator(self, reps=1, iterations=10)</a>
-        > Allow decorator to run function for multiple reps and iterations
-        * `reps` (optional): number of times to run the function before logging the time
-        * `iterations` (optional): number of times to calculate the time
+      * #### <a name='PyTimer.setup_decorator'>setup_decorator(self, reps=1, runs_per_rep=10)</a>
+        > Allow decorator to run function for multiples runs and reps
+        * `reps` (optional): the number of times to average the elapsed time
+        * `runs_per_rep` (optional): the number of runs for every rep. Useful if block is generally called multiple times
       * #### <a name='PyTimer.split'>split(self, message="")</a>
         > 
       * #### <a name='PyTimer.start'>start(self)</a>
         > 
-      * #### <a name='PyTimer.time'>time(self, block, *args, reps=10, iterations=10, split_message="", **kwargs)</a>
+      * #### <a name='PyTimer.time'>time(self, block, *args, reps=10, runs_per_rep=10, split_message="", callable_args=False, **kwargs)</a>
         > Times a string of code or a function and times how long it takes for each iteration. If block is a function,
-        then parameters can be passed to it like so: time(bar, "something", 12, iterations=100) ->
+        then parameters can be passed to it like so: time(bar, "something", 12, runs_per_rep=100) ->
         bar("something", 12). No error checking is done, meaning any error that is raised within block will crash
         the entire program.
         * `block`: either function or string of code
         * `args`: any arguments that needs to be passed into block if block is a function
-        * `reps` (optional): number of reps to run the block before log is called
-        * `iterations` (optional): number of times to run rep number of times
+        * `reps` (optional): the number of times to average the elapsed time
+        * `runs_per_rep` (optional): the number of runs for every rep. Useful if block is generally called multiple times
         * `split_message` (optional): the message that will be recorded with this split
+        * `callable_args` (optional): whether to look through args and kwargs and see if any parameters are callable. If so,
+        replace their value with the value returned from calling them. Only works if block is callable.
         * `kwargs`: keyword arguments that will be passed into block if it is a function
       * #### <a name='PyTimer.times'>times(self, i: int)</a>
         > Return list of elapsed times for split i
