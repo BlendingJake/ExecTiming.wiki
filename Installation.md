@@ -1,6 +1,6 @@
 OSX and Linux installations should be similar, command line inputs will just vary slightly.
 
-**Windows (with GIT)**:
+#### Windows (with GIT):
 
 1. Open Command Prompt
 2. Clone GitHub Repo `git clone https://github.com/BlendingJake/PyTimer.git`
@@ -8,8 +8,7 @@ OSX and Linux installations should be similar, command line inputs will just var
 4. `python setup.py install`
 5. Module can now be used via `from pytimer import PyTimer`
 
-<br>
-**Windows**:
+#### Windows:
 
 1. Download latest release
 2. Extract .zip folder
