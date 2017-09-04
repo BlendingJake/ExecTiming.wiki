@@ -26,7 +26,6 @@
     * [`PyTimer.pause()`](#PyTimer.pause)
     * [`PyTimer.reset()`](#PyTimer.reset)
     * [`PyTimer.resume()`](#PyTimer.resume)
-    * [`PyTimer.setup_decorator()`](#PyTimer.setup_decorator)
     * [`PyTimer.split()`](#PyTimer.split)
     * [`PyTimer.start()`](#PyTimer.start)
     * [`PyTimer.time()`](#PyTimer.time)
@@ -69,11 +68,16 @@
       * #### <a name='PyTimer.averages'>averages(self) -> list</a>
         > Returns list of averages for every split
         * `return:` list of averages, if position i is invalid, then list[i] is None
-      * #### <a name='PyTimer.decorator'>decorator(self, func: callable) -> callable</a>
-        > Returns a decorator so that functions can be timed with having to use evaluate, but functions can't take any
-        parameters
-        * `func`: takes a function as a parameter
-        * `return:` a wrapper function for use as a decorator
+      * #### <a name='PyTimer.decorator'>decorator(self, reps=1, runs_per_rep=1, callable_args=False) -> callable</a>
+        > Function used as a decorator for timing functions. Decorator can have arguments, which allows the reps, 
+        runs_per_rep and whether the args are callable to be set for each function this is being used on.
+        To use: @timer.decorator(reps=10, callable_args=True), where timer is a PyTimer instance.
+        * `reps` (optional): the number of times to average the elapsed time
+        * `runs_per_rep` (optional): the number of runs for every rep. Useful if block is generally called multiple times
+        * `callable_args` (optional): whether to look through args and kwargs that are being passed to the function being
+        decorated and see if any parameters are callable. If so, replace their value with the value returned from 
+        calling them.
+        * `return:` a function that takes the function being decorated as a parameter
       * #### <a name='PyTimer.deviation'>deviation(self, i: int)</a>
         > Calculates standard deviation for split i
         * `i`: split index
@@ -111,10 +115,6 @@
         > Clear the timer back to its defaults
       * #### <a name='PyTimer.resume'>resume(self)</a>
         > Resume the timer from being paused, updates the internal clock to the current time
-      * #### <a name='PyTimer.setup_decorator'>setup_decorator(self, reps=1, runs_per_rep=10)</a>
-        > Allow decorator to run function for multiples runs and reps
-        * `reps` (optional): the number of times to average the elapsed time
-        * `runs_per_rep` (optional): the number of runs for every rep. Useful if block is generally called multiple times
       * #### <a name='PyTimer.split'>split(self, message="")</a>
         > 
       * #### <a name='PyTimer.start'>start(self)</a>
