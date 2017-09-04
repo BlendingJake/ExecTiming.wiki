@@ -4,7 +4,7 @@ from pytimer import PyTimer
 timer = PyTimer()
 
 
-@timer.decorator
+@timer.decorator(reps=10, runs_per_rep=100)
 def fib_iter(n):
     v1 = 0
     v2 = 1
@@ -15,15 +15,15 @@ def fib_iter(n):
 
     return v2
 
-fib_iter(1000000)
-timer.setup_decorator(reps=5, iterations=15)  # can be used to set rep and iteration values
-fib_iter(10000)
+value = fib_iter(50)
 
 timer.display_averages()
+print(value)
 ```
 ```
-fib_iter(1000000) - Decorator (1 reps):
-    Average (10 runs): 9.3677 s
-fib_iter(10000) - Decorator (5 reps):
-    Average (15 runs): 9.6577 ms
+fib_iter(50) - Decorator (100 runs_per_rep):
+	Average (10 runs): 0.3368 ms
+
+
+12586269025
 ```
