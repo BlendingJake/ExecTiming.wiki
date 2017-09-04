@@ -24,20 +24,21 @@ def gcd(a, b):
 
     return cur_min
 
-timer.time(fib_iter, 1000, reps=1, iterations=100)  # pass in value for n
-timer.time(gcd, 10000000, 500000, reps=1, iterations=1)  # pass in values for a and b
+timer.time(fib_iter, 1000, reps=1, runs_per_rep=1)  # pass in value for n
+timer.time(gcd, 10000000, 500000, reps=1, runs_per_rep=1)  # pass in values for a and b
 
 timer.display_averages()
 timer.display_split(1)
 ```
 ```
-fib_iter(1000) - Evaluate Function (1 reps):
-    Average (100 runs): 0.0862 ms
-gcd(10000000, 500000) - Evaluate Function (1 reps):
-    Average (1 runs): 0.0514 s
+fib_iter(1000) - Evaluate Function (1 run_per_rep):
+	Average (1 run): 0.0907 ms
+gcd(10000000, 500000) - Evaluate Function (1 run_per_rep):
+	Average (1 run): 0.0526 s
 
-gcd(10000000, 500000) - Evaluate Function (1 reps):
-    0.0514 s
+
+gcd(10000000, 500000) - Evaluate Function (1 run_per_rep):
+	0.0526 s
 ```
 
 ### Using `evaluate()` with a string
@@ -53,8 +54,8 @@ timer.time("[i**3 for i in range(100000)]")
 timer.display_averages()
 ```
 ```
-'[i for i in range(100000)]' - Evaluate String (10 reps):
-    Average (10 runs): 48.9087 ms
-'[i**3 for i in range(100000)]' - Evaluate String (10 reps):
-    Average (10 runs): 372.8223 ms
+'[i for i in range(100000)]' - Evaluate String (10 runs_per_rep):
+	Average (10 runs): 42.217 ms
+'[i**3 for i in range(100000)]' - Evaluate String (10 runs_per_rep):
+	Average (10 runs): 369.4806 ms
 ```
