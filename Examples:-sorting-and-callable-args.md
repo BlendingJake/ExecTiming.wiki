@@ -13,10 +13,10 @@ If you want to time this algorithm, you would do something like:
 ```
 PyTimer.time_it(bubble_sort, data, reps=20, runs_per_rep=1)
 ```
-But this will use the same data for every run, what if you want to test it across random lists then you would have been out of luck, until now. Now you can do:
+But this will use the same data for every run, which is note very representative of how long the function will take during normal usage. Now you can do:
 ```
 def random_data():
     return [random.randint(0, 1000) for _ in range(10000)]
 PyTimer.time_it(bubble_sort, random_data, reps=20, runs_per_rep=1, callable_args=True)
 ```
-So, for every run of the function `bubble_sort`, `random_data` is called and its value is passed into `bubble_sort`.
+So, for every run of the function, the call being made is `bubble_sort(random_data())`.
