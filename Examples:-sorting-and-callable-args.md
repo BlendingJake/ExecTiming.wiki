@@ -16,7 +16,7 @@ PyTimer.time_it(bubble_sort, data, reps=20, runs_per_rep=1)
 But this will use the same data for every run, what if you want to test it across random lists then you would have been out of luck, until now. Now you can do:
 ```
 def random_data():
-    return [random.randint(0, 1000) for _ in range(10000]
+    return [random.randint(0, 1000) for _ in range(10000)]
 PyTimer.time_it(bubble_sort, random_data, reps=20, runs_per_rep=1, callable_args=True)
 ```
 So, for every run of the function `bubble_sort`, `random_data` is called and its value is passed into `bubble_sort`.
