@@ -4,7 +4,7 @@ Welcome to the ExecTiming wiki!
 
 #### Installation
 ```
-pip install -i https://test.pypi.org/simple/ exectiming-blendingjake
+pip install exectiming
 # scipy, numpy, and scikit-learn are required for best-fit-curve determination
 # matplotlib is needed for plotting
 ```
