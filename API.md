@@ -1,13 +1,27 @@
 ## API
 > Below all files, classes,  and methods are documented that are relevant to the use of ExecTiming.
 
- * ## `exectiming.exectiming`
-     * ### `BaseTimer`
+ * [`exectiming.exectiming`](#exectiming.exectiming)
+     * [`BaseTimer`](#BaseTimer)
+     * [`StaticTimer`](#StaticTimer)
+     * [`Timer`](#Timer)
+ * [`exectiming.best_fit_curves`](#exectiming.best_fit_curves)
+     * [`BestFitExponential`](#BestFitExponential)
+     * [`BestFitLinear`](#BestFitLinear)
+     * [`BestFitLogarithmic`](#BestFitLogarithmic)     
+     * [`BestFitPolynomial`](#BestFitPolynomial)
+ * [`exectiming.output_wrappers`](#exectiming.output_wrappers)
+     * [`LoggingInfoWrapper`](#LoggingInfoWrapper)
+     * [`LoggingDebugWrapper`](#LoggingDebugWrapper)
+
+
+ * ## <a name="exectiming.exectiming">`exectiming.exectiming`</a>
+     * ### <a name="BaseTimer">`BaseTimer`</a>
          * **S**: time unit - seconds
          * **MS**: time unit - milliseconds (10^-3)
          * **US**: time unit - microseconds (10^-6)
          * **NS**: time unit - nanoseconds (10^-9)
-     * ### `StaticTimer`
+     * ### <a name="StaticTimer">`StaticTimer`</a>
          * #### (static) `decorate`(`runs`=1, `iterations_per_run`=1, `average_runs`=True, `display`=True, `time_unit`=BaseTimer.MS, `output_stream`: TextIO=stdout, `call_callable_args`=False, `log_arguments`=False) -> `callable`
 
              > A decorator that will time a function and then either output the results to `output_stream` if `display`. Otherwise, the measured time(s) will be returned along with the return value of the wrapped function
@@ -59,7 +73,7 @@
              * **return**: If `display`, then just the return value of calling/evaluating `block` is returned. Otherwise, a tuple of the return value and the measured time(s) is returned. If `average`, then a single time value is returned. Otherwise, a list of time values, one for each run, is returned. Any returned times will be in `time_unit`
 
 
-     * ### `Timer`(`self`, `output_stream`: TextIO=stdout, `split`: bool=False, `label`: str= "Split", `indent`: str= "    ", `start`: bool=False)
+     * ### <a name="Timer">`Timer`(`self`, `output_stream`: TextIO=stdout, `split`: bool=False, `label`: str= "Split", `indent`: str= "    ", `start`: bool=False)</a>
 
          > Create a new timer.
 
@@ -183,32 +197,32 @@
              * **return**: a return/result value of calling/evaluating `block`
 
 
- * ## `exectiming.best_fit_curves`
-     * ### `BestFitExponential`
+ * ## <a name="exectiming.best_fit_curves">`exectiming.best_fit_curves`</a>
+     * ### <a name="BestFitExponential">`BestFitExponential`</a>
 
          > Uses scipy.optimize.curve_fit to find `a` and `b` such that `a + b*e^x` best fits the data given. Can only handle a single independent variable. Generated parameters are `a` and `b`
 
 
-     * ### `BestFitLinear`
+     * ### <a name="BestFitLinear">`BestFitLinear`</a>
 
          > Uses sklearn.linear_model.LinearRegression to determine coefficients for each of the independent variables and the y-intercept. Generate parameters are the y-intercept, `b`, and coefficients where the key is the index of the argument or its key depending on whether it is a positional or keyword argument, respectively.
 
 
-     * ### `BestFitLogarithmic`
+     * ### <a name="BestFitLogarithmic">`BestFitLogarithmic`</a>
 
          > Uses scipy.optimize.curve_fit to find `a` and `b` such that `a + b*log(x)` is best fitted to the data. Can only handle a single independent variable. Generated parameters are `a` and `b`
 
 
-     * ### `BestFitPolynomial`
+     * ### <a name="BestFitPolynomial">`BestFitPolynomial`</a>
 
          > Uses sklearn.preprocessing.PolynomialFeatures and sklearn.linear_model.LinearRegression to find the y-intercept `b` and the coefficients `0`, `1`, and, `2` such that `b + 0*x^0 + 1*x + 2*x^2` is best fit to the data.
 
 
- * ## `exectiming.output_wrappers`
-     * ### `LoggingInfoWrapper`
+ * ## <a name="exectiming.output_wrappers">`exectiming.output_wrappers`</a>
+     * ### <a name="LoggingInfoWrapper">`LoggingInfoWrapper`</a>
 
          > Provides a basic wrapper around logging.info to allow it to act like a file-like object to be used as an output stream for the timers
 
-     * ### `LoggingDebugWrapper`
+     * ### <a name="LoggingDebugWrapper">`LoggingDebugWrapper`</a>
 
          > Provides a basic wrapper around logging.debug to allow it to act like a file-like object to be used as an output stream for the timers
