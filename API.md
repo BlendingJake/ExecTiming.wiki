@@ -1,5 +1,5 @@
 ## API
-> Below all the classes and methods are documented that are relevant to the use of ExecTiming.
+> Below all files, classes,  and methods are documented that are relevant to the use of ExecTiming.
 
  * ## `exectiming.exectiming`
      * ### `BaseTimer`
@@ -181,3 +181,24 @@
              * **locals**: a local namespace to pass to `eval` if `block` is a string
              * **kwargs**: any keyword arguments to pass into `block` if it is callable
              * **return**: a return/result value of calling/evaluating `block`
+
+
+ * ## `exectiming.best_fit_curves`
+     * ### `BestFitExponential`
+
+         > Uses scipy.optimize.curve_fit to find `a` and `b` such that `a + b*e^x` best fits the data given. Can only handle a single independent variable. Generated parameters are `a` and `b`
+
+
+     * ### `BestFitLinear`
+
+         > Uses sklearn.linear_model.LinearRegression to determine coefficients for each of the independent variables and the y-intercept. Generate parameters are the y-intercept, `b`, and coefficients where the key is the index of the argument or its key depending on whether it is a positional or keyword argument, respectively.
+
+
+     * ### `BestFitLogarithmic`
+
+         > Uses scipy.optimize.curve_fit to find `a` and `b` such that `a + b*log(x)` is best fitted to the data. Can only handle a single independent variable. Generated parameters are `a` and `b`
+
+
+     * ### `BestFitPolynomial`
+
+         > Uses sklearn.preprocessing.PolynomialFeatures and sklearn.linear_model.LinearRegression to find the y-intercept `b` and the coefficients `0`, `1`, and, `2` such that `b + 0*x^0 + 1*x + 2*x^2` is best fit to the data.
