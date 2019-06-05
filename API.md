@@ -215,7 +215,7 @@
 
      * ### <a name="BestFitPolynomial">`BestFitPolynomial`</a>
 
-         > Uses sklearn.preprocessing.PolynomialFeatures and sklearn.linear_model.LinearRegression to find the y-intercept `b` and the coefficients `0`, `1`, and, `2` such that `b + 0*x^0 + 1*x + 2*x^2` is best fit to the data.
+         > Uses scipy.optimize.curve_fit to find the values `a`, `b`, and, `c` such that `ax^2 + bx + c` is best fit to the data.
 
 
  * ## <a name="exectiming.output_wrappers">`exectiming.output_wrappers`</a>
