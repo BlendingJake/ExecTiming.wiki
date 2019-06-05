@@ -202,3 +202,13 @@
      * ### `BestFitPolynomial`
 
          > Uses sklearn.preprocessing.PolynomialFeatures and sklearn.linear_model.LinearRegression to find the y-intercept `b` and the coefficients `0`, `1`, and, `2` such that `b + 0*x^0 + 1*x + 2*x^2` is best fit to the data.
+
+
+ * ## `exectiming.output_wrappers`
+     * ### `LoggingInfoWrapper`
+
+         > Provides a basic wrapper around logging.info to allow it to act like a file-like object to be used as an output stream for the timers
+
+     * ### `LoggingDebugWrapper`
+
+         > Provides a basic wrapper around logging.debug to allow it to act like a file-like object to be used as an output stream for the timers
