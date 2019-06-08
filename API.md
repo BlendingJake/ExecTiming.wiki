@@ -21,7 +21,22 @@
          * **MS**: time unit - milliseconds (10^-3)
          * **US**: time unit - microseconds (10^-6)
          * **NS**: time unit - nanoseconds (10^-9)
+
      * ### <a name="StaticTimer">`StaticTimer`</a>
+
+         * #### (static) `context`(`*args`, `runs`=1, `iterations_per_run`=1, `label`="Context", `time_unit`=BaseTime.MS, `output_stream`: TextIO=stdout, `**kwargs`)
+
+             > Provides a context manager that can be used with a `with` statement as `with StaticTimer.context():`. The only option is to output the measured time.
+
+             * **args**: any arguments to log with the run
+             * **runs**: how many times the execution time of the wrapped function will be measured
+             * **iterations_per_run**: how many times the wrapped function will be called for each run. The time for the run will the sum of the times of iterations
+             * **label**: the label for the run
+             * **time_unit**: the time scale to output the values in
+             * **output_stream**: the file-like object to write any output to if `display`
+             * **kwargs**: any keyword arguments to log with the run
+
+
          * #### (static) `decorate`(`runs`=1, `iterations_per_run`=1, `average_runs`=True, `display`=True, `time_unit`=BaseTimer.MS, `output_stream`: TextIO=stdout, `call_callable_args`=False, `log_arguments`=False) -> `callable`
 
              > A decorator that will time a function and then either output the results to `output_stream` if `display`. Otherwise, the measured time(s) will be returned along with the return value of the wrapped function
@@ -84,16 +99,26 @@
          * **start**: go ahead and call `.start()` to allow `.log()` to be called immediately. Only use if a minimal amount of time will pass between timer creation the first call to `.log()`
 
 
-         * #### `best_fit_curve`(`self`, `curve_type`: str=any, `exclude_args`: Set[int]=(), `exclude_kwargs`: set=(), `split_index`: Union[int, str]=-1, `transformers`: Dict[Union[str, int], callable]=()) -> `Union[None, Tuple[str, dict]]`
+         * #### `best_fit_curve`(`self`, `curve_type`: str=any, `exclude`: Set[Union[str, int]]=(), `split_index`: Union[int, str]=-1, `transformers`: Dict[Union[str, int], callable]=()) -> `Union[None, Tuple[str, dict]]`
 
              > Determine the best fit curve for a split using logged arguments as the independent variable and the measured time as the dependent variable. By default, the most recent split is used. All non-excluded arguments must have integer values to allow curve calculation. If the values are not integers, then they must be transformed.
 
              * **curve_type**: specify a specific curve type to determine the parameters for
-             * **exclude_args**: the indices of the positional arguments to exclude when performing curve calculation
-             * **exclude_kwargs**: the keys of the keyword arguments to exclude when performing curve calculation
+             * **exclude**: the indices of the positional arguments or keys of keyword arguments to exclude when performing curve calculation
              * **split_index**: The index or name of the split to determine the best fit curve for
              * **transformers**: functions that take an argument and return an integer, as integers are needed for determining the best fit curve. Positional arguments are denoted with integer keys denoting the position and keyword arguments are denoted by the key itself. Example, `func(list)` would need `transformers={0: len}` where `len` can be replaced with any function that returns an integer
              * **return**: None if there is no best fit curve. Otherwise, the name of the curve and any parameters
+
+
+         * #### `context`(`self`, `*args`, `runs`=1, `iterations_per_run`=1, `label`="Context", `**kwargs`)
+
+             > Provides a context manager that can be used with a `with` statement as `with StaticTimer.context():`. The only option is to output the measured time.
+
+             * **args**: any arguments to log with the run
+             * **runs**: how many times the execution time of the wrapped function will be measured
+             * **iterations_per_run**: how many times the wrapped function will be called for each run. The time for the run will the sum of the times of iterations
+             * **label**: the label for the run
+             * **kwargs**: any keyword arguments to log with the run
 
 
          * #### `decorate`(`self`, `runs`=1, `iterations_per_run`=1, `call_callable_args`=False, `log_arguments`=False, `split`=True, `split_label`: str=None) -> `callable`
@@ -123,13 +148,16 @@
              * **return**: the amount of time in `time_unit` since the timer was started
 
 
-         * #### `output`(`self`, `split_index`: Union[int, str]=all, `time_unit`=BaseTimer.MS, `transformers`: Dict[Union[int, str], Union[callable, Dict[Union[int, str], callable]]]=())
+         * #### `output`(`self`, `split_index`: Union[int, str]=all, `time_unit`=BaseTimer.MS, `transformers`: Union[callable, Dict[Union[int, str], Union[callable, Dict[Union[int, str], callable]]]]=())
 
              > Output all the logged runs for all of the splits or just the specified one. Transformers can be passed that will be used to transform how logged arguments appear in the output.
 
              * **split_index**: the split index/name to output. Defaults to all
              * **time_unit**: the time unit to output times in
-             * **transformers**: either a map of a split index or label to a map or just a map of a keyword argument name or positional argument index to a function. That function will be called and passed the argument and the return value will be used to generate the output. If this is str/int -> callable, then split_index must be specified
+             * **transformers**: functions that will be used to modify how logged parameters appear in the output. By default, all parameters are just passed through `str`, but this allows more control. There are three ways transformers can be passed.
+1) It can be a single function, which only works when all parameters across all splits being output can be transformed with this function.
+2) It can be a map of argument indices/names to functions, which only works when all arguments with that index or name across all splits being output can be transformed with the given function.
+3) It can be a map of split indices/labels to a map like that in option 2). So `transformers=len`, `transformers={0: len, "array": sum}`, and  `transformers={"binary_search": {0: len}, "adder": {"array": sum}}` are all valid.
 
 
          * #### `plot`(`self`, `split_index`: Union[str, int]=-1, `key`: Union[str, int]=None, `transformer`: callable=None, `time_unit`=BaseTimer.MS, `y_label`: str="Time", `x_label`: str=None, `title`: str=None, `plot_curve`: bool=False, `curve`: Tuple[str, dict]=None, `curve_steps`: int=100, `equation_rounding`: int=8)
@@ -147,6 +175,18 @@
              * **curve**: the curve to plot, must be formatted (curve type, params), which is how `.best_fit_curve()` returns it
              * **curve_steps**: the number of points used when drawing the best fit curve if `plot_curve`
              * **equation_rounding**: the number of decimal places to round the equation to if `plot_curve`
+
+
+         * #### `predict`(`self`, `parameters`: Tuple[str, dict], `*args`, `time_unit`=BaseTime.MS, `rounding`=8, `**kwargs`) -> `float`
+
+             > Predict the execution time based on the given best fit curve and the parameters being passed in. All argument values must be integers and they must correspond in position or name to how the best-fit-curve was determined
+
+             * **parameters**: the curve type and parameters of the best-fit-curve. Should be the exact result of a call to `.best_fit_curve()`
+             * **args**: any positional arguments needed when predicting the execution time.
+             * **time_unit**: the time unit to return the execution time in
+             * **rounding**: how much to round the predicted execution time
+             * **kwargs**: any keyword arguments to use when predicting the execution time
+             * **return**: the predicted execution time
 
 
          * #### `sort_runs`(`self`, `split_index`: Union[str, int]=all, `reverse`: bool=False, `keys`: Union[str, int, Dict[Union[str, int], Union[str, int]]]=None, `transformers`: Union[callable, Dict[Union[str, int], callable]]=())
