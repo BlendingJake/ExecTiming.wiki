@@ -155,10 +155,10 @@
              * **split_index**: the split index/name to output. Defaults to all
              * **time_unit**: the time unit to output times in
              * **transformers**: functions that will be used to modify how logged parameters appear in the output. By default, all parameters are just passed through `str`, but this allows more control. There are three ways transformers can be passed.
-1) It can be a single function, which only works when all parameters across all splits being output can be transformed with this function.
-2) It can be a map of argument indices/names to functions, which only works when all arguments with that index or name across all splits being output can be transformed with the given function.
-3) It can be a map of split indices/labels to a map like that in option 2). So `transformers=len`, `transformers={0: len, "array": sum}`, and  `transformers={"binary_search": {0: len}, "adder": {"array": sum}}` are all valid
-
+                 1. It can be a single function, which only works when all parameters across all splits being output can be transformed with this function.
+                 2. It can be a map of argument indices/names to functions, which only works when all arguments with that index or name across all splits being output can be transformed with the given function.
+                 3. It can be a map of split indices/labels to a map like that in the second option. So `transformers=len`, `transformers={0: len, "array": sum}`, and  `transformers={"binary_search": {0: len}, "adder": {"array": sum}}` are all valid
+         
 
          * #### `plot`(`self`, `split_index`: Union[str, int]=-1, `key`: Union[str, int]=None, `transformer`: callable=None, `time_unit`=BaseTimer.MS, `y_label`: str="Time", `x_label`: str=None, `title`: str=None, `plot_curve`: bool=False, `curve`: Tuple[str, dict]=None, `curve_steps`: int=100, `equation_rounding`: int=8)
 
