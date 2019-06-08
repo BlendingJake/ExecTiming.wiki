@@ -69,7 +69,7 @@ def binary_search(sorted_array, element):
     return None  # couldn't find it
 
 binary_search(lambda: [i for i in range(randint(0, 10000))], lambda: randint(0, 10000))
-timer.plot(plot_curve=True, curve=timer.best_fit_curve(exclude={1}, transformers={0: len}), key=0,
+timer.plot(plot_curve=True, curve=timer.best_fit_curve(exclude={1}, transformers=len), key=0,
            transformer=len, time_unit=timer.US, x_label="List Length", equation_rounding=4,
            title="Binary Search - Random Size, Random Element")
 ```
@@ -79,6 +79,6 @@ Above, a function named `binary_search` is wrapped with a decorator that execute
 
 `binary_search` is called with two anonymous functions but requires a list and integer according to the function definition. However, the decorator has `call_callable_args=True`, meaning `binary_search` is actually passed the return values of calls to the anonymous functions. The same return value is used for all the iterations, but each run will result in a new set of parameters. The option to replace parameters with the return value of a call to them allows greater testing through randomized data.
 
-After `binary_search` executes, the best-fit-curve is determined. All arguments must be integers and many of the best-fit-curve options require there to be only one independent variable. This is accomplished by transforming the first parameter, the list, to be its length, which is done with `transformers={0: len}`, where `0` is the index of the positional argument to be transformed. The second parameter, at index `1` is excluded with `exclude={1}`. 
+After `binary_search` executes, the best-fit-curve is determined. All arguments must be integers and many of the best-fit-curve options require there to be only one independent variable. This is accomplished by transforming the first parameter, the list, to be its length, which is done with `transformers=len`. The second parameter, at index `1` is excluded with `exclude={1}`. 
 
 Finally, the measured times and best-fit-curve are plotted using `matplotlib`. Again, there can only be one independent variable for plotting and it must be an integer, so `.plot()` is passed `key=0` and `transformer=len` to use the positional argument at index 0 and to transform it into an integer using `len`. The best-fit-curve data is passed in as well.
