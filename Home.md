@@ -51,8 +51,6 @@ from exectiming.exectiming import Timer
 timer = Timer()
 @timer.decorate(runs=100, iterations_per_run=5, log_arguments=True, call_callable_args=True)
 def binary_search(sorted_array, element):
-    # print(len(sorted_array))
-
     lower, upper = 0, len(sorted_array)
     middle = upper // 2
 
