@@ -71,7 +71,7 @@ timer.plot(plot_curve=True, curve=timer.best_fit_curve(exclude={1}, transformers
            transformer=len, time_unit=timer.US, x_label="List Length", equation_rounding=4,
            title="Binary Search - Random Size, Random Element")
 ```
-![Imgur Image](https://imgur.com/a9kNtL9.png)
+![Imgur Image](https://imgur.com/SeFfZHS.png)
 
 Above, a function named `binary_search` is wrapped with a decorator that executes the function for 500 runs, each with 5 iterations. The time for each run is the sum of the execution time of the 5 iterations. `iterations_per_run` can be important in situations like this where the runtime is very quick and so repeating the call a couple of times can help make sure the measured time is more accurate.
 
