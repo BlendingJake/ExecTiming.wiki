@@ -7,6 +7,8 @@ Welcome to the ExecTiming wiki!
 pip install exectiming
 # scipy, numpy, and scikit-learn are required for best-fit-curve determination
 # matplotlib is needed for plotting
+
+pip install --no-deps exectiming # can be used if the best-fit-curve and plotting parts will not be used
 ```
 
 #### Time a Function
